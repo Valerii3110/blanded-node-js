@@ -31,22 +31,4 @@ const productSchema = new mongoose.Schema(
   },
 );
 
-export const getProductById = async (req, res, next) => {
-  try {
-    const { productId } = req.params;
-
-    const product = await Product.findById(productId);
-
-    if (!product) {
-      // Якщо продукт не знайдено
-      throw createHttpError(404, 'Product not found');
-    }
-
-    // Відповідь зі статусом 200 і об'єкт продукту
-    res.status(200).json(product);
-  } catch (error) {
-    next(error); // Передаємо помилку у middleware обробки помилок
-  }
-};
-
 export const Product = mongoose.model('Product', productSchema);
