@@ -1,0 +1,26 @@
+import express from 'express';
+import 'dotenv/config';
+import cors from 'cors';
+
+import { connectMongoDB } from './db/connectMongoDB.js';
+import { errorHandler } from './middleware/errorHandler.js';
+import { notFoundHandler } from './middleware/notFoundHandler.js';
+import productsRouter from './routes/productsRoutes.js'; // імпорт роутера
+
+const app = express();
+const PORT = process.env.PORT ?? 3030;
+
+app.use(express.json());
+app.use(cors());
+
+// ✅ Підключаємо маршрути перед обробниками помилок
+app.use('/api', productsRouter);
+
+app.use(notFoundHandler);
+app.use(errorHandler);
+
+await connectMongoDB();
+
+app.listen(PORT, () => {
+  console.log(`✅ Server is running on port ${PORT}`);
+});
